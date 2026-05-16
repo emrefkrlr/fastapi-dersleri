@@ -1,0 +1,27 @@
+<div class="bg-white rounded-xl border border-gray-100 p-4 flex items-center gap-4">
+
+    <!-- Sol: Kısa URL bilgisi -->
+    <div class="flex-1 min-w-0">
+        <a href="{{ kayit.kisa_url }}"
+           target="_blank"
+           class="text-blue-600 font-mono font-medium hover:underline text-sm">
+            {{ kayit.kisa_url }}
+        </a>
+        <p class="text-gray-400 text-xs mt-1 truncate">{{ kayit.orijinal_url }}</p>
+    </div>
+
+    <!-- Sağ: Tıklama sayısı -->
+    <div class="text-center shrink-0">
+        <span class="text-2xl font-bold text-gray-700">{{ kayit.tiklama_sayisi }}</span>
+        <p class="text-xs text-gray-400">tıklama</p>
+    </div>
+
+    <!-- Kopyala butonu -->
+    <button onclick="navigator.clipboard.writeText('{{ kayit.kisa_url }}')"
+            class="text-gray-400 hover:text-blue-600 transition-colors
+                   text-sm px-3 py-1 border border-gray-200 rounded-lg
+                   hover:border-blue-300 cursor-pointer">
+        Kopyala
+    </button>
+
+</div>

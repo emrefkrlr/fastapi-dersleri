@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Hava Durumu Sorgula{% endblock %}
+
+{% block content %}
+<div class="bg-white/90 backdrop-blur rounded-3xl shadow-sm border border-white p-8 mb-6">
+    <h1 class="text-3xl font-bold text-gray-800 mb-2">Hava Durumu</h1>
+    <p class="text-gray-500 mb-6">Şehir adı girerek anlık hava durumunu öğren.</p>
+
+    <form hx-post="/ara"
+          hx-target="#sonuc"
+          hx-swap="innerHTML"
+          hx-indicator="#yukleniyor"
+          class="flex gap-3">
+        <input type="text"
+               name="sehir"
+               placeholder="İstanbul, Ankara, London..."
+               required
+               class="flex-1 border border-gray-200 rounded-xl px-4 py-3
+                      focus:outline-none focus:ring-2 focus:ring-blue-400
+                      bg-gray-50 text-gray-700">
+        <button type="submit"
+                class="bg-blue-600 hover:bg-blue-700 text-white
+                       px-6 py-3 rounded-xl font-medium transition-colors cursor-pointer">
+            Sorgula
+        </button>
+    </form>
+
+    <div id="yukleniyor" class="htmx-indicator mt-4 text-blue-400 text-sm text-center">
+        ⏳ Hava durumu alınıyor...
+    </div>
+
+    {% if hata %}
+    <div class="mt-4 bg-red-50 border border-red-200 rounded-xl p-4 text-red-700 text-sm">
+        ⚠️ {{ hata }}
+    </div>
+    {% endif %}
+</div>
+
+<div id="sonuc"></div>
+
+{% if coklu_havalar %}
+<div class="space-y-3">
+    <h2 class="text-lg font-semibold text-gray-700">Dünya Şehirleri</h2>
+    {% for hava in coklu_havalar %}
+    <div class="bg-white/90 rounded-2xl border border-white shadow-sm p-4
+                flex items-center justify-between">
+        <div>
+            <span class="text-2xl mr-2">{{ hava.durum_ikonu }}</span>
+            <span class="font-semibold text-gray-800">{{ hava.sehir }}</span>
+            <span class="text-gray-400 text-sm ml-1">{{ hava.ulke }}</span>
+        </div>
+        <div class="text-right">
+            <p class="text-2xl font-bold text-gray-800">{{ hava.sicaklik }}°C</p>
+            <p class="text-xs text-gray-400">{{ hava.durum }}</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% endblock %}

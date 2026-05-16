@@ -1,0 +1,20 @@
+services:
+  api:
+    build: .
+    container_name: url-kisaltici-api
+
+    # sol:sağ — sol = senin makinende, sağ = container içinde
+    ports:
+      - "8000:8000"
+
+    # Volume: senin klasörünü container içine "monte" eder.
+    # Dosya kaydettiğinde container içinde anında görünür.
+    # Bu sayede --reload çalışır, container yeniden build etmek gerekmez.
+    volumes:
+      - .:/app
+
+    env_file:
+      - .env
+
+    # Container çöküp düşerse otomatik yeniden başlat
+    restart: unless-stopped

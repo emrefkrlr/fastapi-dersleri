@@ -1,0 +1,28 @@
+<div id="islem-{{ islem.id }}"
+     class="bg-white rounded-xl border border-gray-100 px-4 py-3
+            flex items-center justify-between">
+    <div class="flex items-center gap-3">
+        <span class="text-xs px-2 py-0.5 rounded-full
+            {% if islem.kategori.tur.value == 'gelir' %}bg-green-100 text-green-700
+            {% else %}bg-red-100 text-red-700{% endif %}">
+            {{ islem.kategori.ad }}
+        </span>
+        <span class="text-sm text-gray-700">{{ islem.aciklama }}</span>
+        <span class="text-xs text-gray-400">{{ islem.tarih.strftime('%d.%m.%Y') }}</span>
+    </div>
+    <div class="flex items-center gap-3">
+        <span class="font-semibold
+            {% if islem.kategori.tur.value == 'gelir' %}text-green-700
+            {% else %}text-red-700{% endif %}">
+            {% if islem.kategori.tur.value == 'gelir' %}+{% else %}-{% endif %}
+            {{ "%.2f"|format(islem.miktar) }} ₺
+        </span>
+        <button hx-delete="/islem/{{ islem.id }}"
+                hx-target="#islem-{{ islem.id }}"
+                hx-swap="outerHTML"
+                hx-confirm="Bu işlemi silmek istediğinden emin misin?"
+                class="text-gray-300 hover:text-red-400 transition-colors cursor-pointer">
+            ✕
+        </button>
+    </div>
+</div>

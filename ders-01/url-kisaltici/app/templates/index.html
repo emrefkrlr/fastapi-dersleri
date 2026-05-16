@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}URL Kısaltıcı{% endblock %}
+
+{% block content %}
+
+<!-- URL Kısaltma Formu -->
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 mb-8">
+    <h1 class="text-2xl font-bold text-gray-800 mb-2">URL Kısalt</h1>
+    <p class="text-gray-500 mb-6">Uzun URL'leri kısa ve paylaşılabilir hale getir.</p>
+
+    <!--
+        HTMX açıklaması:
+        hx-post="/ui/kisalt"   → Forma POST isteği at
+        hx-target="#sonuc"     → Dönen HTML'i #sonuc div'ine koy
+        hx-swap="innerHTML"    → div'in içini değiştir
+        hx-indicator="#yukleniyor" → İstek süresince #yukleniyor'u göster
+    -->
+    <form hx-post="/ui/kisalt"
+          hx-target="#sonuc"
+          hx-swap="innerHTML"
+          hx-indicator="#yukleniyor"
+          class="flex gap-3">
+
+        <input type="url"
+               name="url"
+               placeholder="https://uzun-bir-url.com/cok/uzun/yol"
+               required
+               class="flex-1 border border-gray-300 rounded-lg px-4 py-3
+                      text-gray-700 placeholder-gray-400
+                      focus:outline-none focus:ring-2 focus:ring-blue-500
+                      focus:border-transparent transition-all">
+
+        <button type="submit"
+                class="bg-blue-600 hover:bg-blue-700 text-white
+                       px-6 py-3 rounded-lg font-medium
+                       transition-colors cursor-pointer">
+            Kısalt
+        </button>
+    </form>
+
+    <!-- Yükleniyor göstergesi -->
+    <div id="yukleniyor" class="htmx-indicator mt-4 text-blue-500 text-sm">
+        ⏳ Kısaltılıyor...
+    </div>
+
+    <!-- HTMX'in sonucu buraya koyacak -->
+    <div id="sonuc" class="mt-4"></div>
+</div>
+
+<!-- Kısaltılmış URL'ler Listesi -->
+<div>
+    <h2 class="text-lg font-semibold text-gray-700 mb-4">Son Kısaltmalar</h2>
+
+    <!--
+        hx-get="/ui/liste"    → Sayfa yüklenince GET isteği at
+        hx-trigger="load"     → Tetikleyici: sayfa yüklenme
+        hx-swap="innerHTML"   → İçini dönen HTML ile değiştir
+    -->
+    <div id="url-listesi"
+         hx-get="/ui/liste"
+         hx-trigger="load"
+         hx-swap="innerHTML"
+         class="space-y-3">
+        <p class="text-gray-400 text-sm">Yükleniyor...</p>
+    </div>
+</div>
+
+{% endblock %}

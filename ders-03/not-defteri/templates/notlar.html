@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Notlarım{% endblock %}
+
+{% block content %}
+
+<!-- Not ekleme formu -->
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8">
+    <h2 class="text-lg font-semibold text-gray-700 mb-4">Yeni Not</h2>
+
+    <!--
+        HTMX:
+        hx-post="/notlar/ekle"      → POST isteği at
+        hx-target="#not-listesi"    → sonucu bu elementin içine ekle
+        hx-swap="afterbegin"        → listenin BAŞINA ekle (en yeni üstte)
+        hx-on::after-request        → istek bittikten sonra formu temizle
+    -->
+    <form hx-post="/notlar/ekle"
+          hx-target="#not-listesi"
+          hx-swap="afterbegin"
+          hx-on::after-request="this.reset()"
+          class="space-y-3">
+
+        <input type="text" name="baslik" placeholder="Başlık" required
+               class="w-full border border-gray-300 rounded-lg px-4 py-2
+                      focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+        <textarea name="icerik" placeholder="Not içeriği..." required rows="3"
+                  class="w-full border border-gray-300 rounded-lg px-4 py-2
+                         focus:outline-none focus:ring-2 focus:ring-blue-500
+                         resize-none"></textarea>
+
+        <button type="submit"
+                class="bg-blue-600 hover:bg-blue-700 text-white
+                       px-6 py-2 rounded-lg font-medium transition-colors cursor-pointer">
+            Ekle
+        </button>
+    </form>
+</div>
+
+<!-- Notlar listesi -->
+<div id="not-listesi" class="space-y-3">
+    {% for not_ in notlar %}
+        {% include "partials/not_karti.html" %}
+    {% else %}
+        <p class="text-gray-400 text-sm text-center py-8">
+            Henüz not yok. İlk notunu ekle!
+        </p>
+    {% endfor %}
+</div>
+
+{% endblock %}

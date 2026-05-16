@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ hava.sehir }} Hava Durumu{% endblock %}
+
+{% block content %}
+<div class="bg-white/90 backdrop-blur rounded-3xl shadow-sm border border-white p-8">
+
+    {% if cache_hit %}
+    <div class="text-xs text-blue-400 mb-4">⚡ Önbellekten geldi</div>
+    {% endif %}
+
+    <!-- Şehir ve durum -->
+    <div class="text-center mb-8">
+        <div class="text-7xl mb-3">{{ hava.durum_ikonu }}</div>
+        <h1 class="text-3xl font-bold text-gray-800">{{ hava.sehir }}</h1>
+        <p class="text-gray-400">{{ hava.ulke }}</p>
+        <p class="text-xl text-gray-600 mt-2">{{ hava.durum }}</p>
+    </div>
+
+    <!-- Sıcaklık -->
+    <div class="text-center mb-8">
+        <p class="text-7xl font-thin text-blue-700">{{ hava.sicaklik }}°</p>
+        <p class="text-gray-400 mt-1">Hissedilen {{ hava.hissedilen }}°C</p>
+    </div>
+
+    <!-- Detaylar -->
+    <div class="grid grid-cols-2 gap-4">
+        <div class="bg-blue-50 rounded-2xl p-4 text-center">
+            <p class="text-3xl font-semibold text-blue-700">%{{ hava.nem }}</p>
+            <p class="text-sm text-gray-500 mt-1">Nem</p>
+        </div>
+        <div class="bg-blue-50 rounded-2xl p-4 text-center">
+            <p class="text-3xl font-semibold text-blue-700">{{ hava.ruzgar_hizi }}</p>
+            <p class="text-sm text-gray-500 mt-1">Rüzgar (km/h)</p>
+        </div>
+    </div>
+
+    <!-- Geri dön -->
+    <div class="mt-6 text-center">
+        <a href="/"
+           class="text-blue-500 hover:underline text-sm">
+            ← Başka şehir sorgula
+        </a>
+    </div>
+</div>
+{% endblock %}

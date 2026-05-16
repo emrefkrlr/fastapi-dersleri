@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}URL Kısaltıcı{% endblock %}</title>
+
+    <!--
+        Tailwind v4 Browser CDN.
+        Resmi dokümantasyondan: tailwindcss.com/docs/installation/play-cdn
+        NOT: Bu CDN sadece geliştirme içindir.
+        Production'da Tailwind CLI ile derlenmiş CSS kullanılır (Ders 8'de).
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!--
+        HTMX 2.0.10 — resmi site: htmx.org
+        integrity hash: resmi GitHub repo'sundan alındı.
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js"
+            integrity="sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V"
+            crossorigin="anonymous"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-gray-200 px-6 py-4">
+        <div class="max-w-3xl mx-auto flex items-center justify-between">
+            <a href="/" class="text-xl font-bold text-blue-600">🔗 Kısalt</a>
+            <span class="text-sm text-gray-500">URL Kısaltıcı</span>
+        </div>
+    </nav>
+
+    <!-- Ana içerik -->
+    <main class="max-w-3xl mx-auto px-6 py-10">
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+</html>

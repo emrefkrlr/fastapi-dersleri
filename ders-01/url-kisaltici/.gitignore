@@ -1,0 +1,19 @@
+# Ortam değişkenleri — asla git'e gönderme
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Veritabanı
+*.db
+*.sqlite3
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

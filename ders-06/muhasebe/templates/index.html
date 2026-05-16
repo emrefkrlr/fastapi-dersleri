@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Muhasebe Defteri{% endblock %}
+
+{% block content %}
+
+<!-- Bakiye kartları -->
+<div class="grid grid-cols-3 gap-4 mb-8">
+    <div class="bg-green-50 border border-green-200 rounded-2xl p-5 text-center">
+        <p class="text-sm text-green-600 mb-1">Toplam Gelir</p>
+        <p class="text-2xl font-bold text-green-700">{{ "%.2f"|format(bakiye.toplam_gelir) }} ₺</p>
+    </div>
+    <div class="bg-red-50 border border-red-200 rounded-2xl p-5 text-center">
+        <p class="text-sm text-red-600 mb-1">Toplam Gider</p>
+        <p class="text-2xl font-bold text-red-700">{{ "%.2f"|format(bakiye.toplam_gider) }} ₺</p>
+    </div>
+    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5 text-center">
+        <p class="text-sm text-blue-600 mb-1">Net Bakiye</p>
+        <p class="text-2xl font-bold {% if bakiye.net_bakiye >= 0 %}text-blue-700{% else %}text-red-700{% endif %}">
+            {{ "%.2f"|format(bakiye.net_bakiye) }} ₺
+        </p>
+    </div>
+</div>
+
+<div class="grid grid-cols-3 gap-6">
+
+    <!-- Sol: İşlem formu ve işlemler listesi -->
+    <div class="col-span-2">
+        <!-- İşlem ekleme formu -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 mb-5">
+            <h2 class="font-semibold text-gray-700 mb-4">Yeni İşlem</h2>
+            <form hx-post="/islem/ekle"
+                  hx-target="#islem-listesi"
+                  hx-swap="afterbegin"
+                  hx-on::after-request="this.reset()"
+                  class="space-y-3">
+
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="number" name="miktar" placeholder="Miktar (₺)"
+                           step="0.01" min="0.01" required
+                           class="border border-gray-300 rounded-lg px-3 py-2 text-sm
+                                  focus:outline-none focus:ring-2 focus:ring-green-400">
+                    <input type="date" name="tarih" required
+                           class="border border-gray-300 rounded-lg px-3 py-2 text-sm
+                                  focus:outline-none focus:ring-2 focus:ring-green-400">
+                </div>
+
+                <input type="text" name="aciklama" placeholder="Açıklama" required
+                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm
+                              focus:outline-none focus:ring-2 focus:ring-green-400">
+
+                <div class="flex gap-3">
+                    <select name="kategori_id" required
+                            class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm
+                                   focus:outline-none focus:ring-2 focus:ring-green-400">
+                        <option value="">Kategori seç</option>
+                        {% for k in kategoriler %}
+                        <option value="{{ k.id }}">
+                            {{ k.ad }} ({{ "Gelir" if k.tur.value == "gelir" else "Gider" }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit"
+                            class="bg-green-600 hover:bg-green-700 text-white
+                                   px-5 py-2 rounded-lg text-sm font-medium
+                                   transition-colors cursor-pointer">
+                        Ekle
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- İşlemler listesi -->
+        <div id="islem-listesi" class="space-y-2">
+            {% for islem in islemler %}
+                {% include "partials/islem_satiri.html" %}
+            {% else %}
+                <p class="text-gray-400 text-sm text-center py-6">
+                    Henüz işlem yok.
+                </p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Sağ: Kategori yönetimi -->
+    <div>
+        <div class="bg-white rounded-2xl border border-gray-100 p-5">
+            <h2 class="font-semibold text-gray-700 mb-4">Kategoriler</h2>
+
+            <form action="/kategori/ekle" method="post" class="space-y-2 mb-4">
+                <input type="text" name="ad" placeholder="Kategori adı" required
+                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm
+                              focus:outline-none focus:ring-2 focus:ring-green-400">
+                <select name="tur" required
+                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                    <option value="gelir">Gelir</option>
+                    <option value="gider">Gider</option>
+                </select>
+                <button type="submit"
+                        class="w-full bg-gray-800 hover:bg-gray-900 text-white
+                               py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer">
+                    Ekle
+                </button>
+            </form>
+
+            <div class="space-y-1">
+                {% for k in kategoriler %}
+                <div class="flex items-center justify-between text-sm py-1">
+                    <span class="text-gray-700">{{ k.ad }}</span>
+                    <span class="text-xs px-2 py-0.5 rounded-full
+                        {% if k.tur.value == 'gelir' %}bg-green-100 text-green-700
+                        {% else %}bg-red-100 text-red-700{% endif %}">
+                        {{ "Gelir" if k.tur.value == "gelir" else "Gider" }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
